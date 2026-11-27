@@ -1,3 +1,27 @@
+-- comprobar que el gestor no pueda crear roles
+BEGIN;
+
+SET LOCAL ROLE inventory_manager;
+
+DO $$
+BEGIN
+    RAISE NOTICE 'Prueba 2';
+
+    BEGIN
+        EXECUTE 'CREATE ROLE prueba_temporal_rbac NOLOGIN';
+
+        RAISE NOTICE 'Prueba fallida: el gestor pudo crear un rol';
+
+    EXCEPTION
+        WHEN insufficient_privilege THEN
+            RAISE NOTICE 'Acceso denegado correctamente: %', SQLERRM;
+    END;
+END $$;
+
+ROLLBACK;
+
+
+
 -- comprobar que el auditor puede consultar movimientos
 SET ROLE auditor;
 
