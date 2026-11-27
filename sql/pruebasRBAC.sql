@@ -1,3 +1,25 @@
+-- comprobar que el administrador puede crear tablas y roles
+BEGIN;
+
+SET LOCAL ROLE db_admin;
+
+DO $$
+BEGIN
+    RAISE NOTICE 'Prueba 1';
+END $$;
+
+CREATE TABLE public.prueba_admin_rbac (
+    id INTEGER
+);
+
+CREATE ROLE prueba_admin_temporal NOLOGIN;
+
+SELECT current_user AS rol_actual;
+
+ROLLBACK;
+
+
+
 -- comprobar que el gestor no pueda crear roles
 BEGIN;
 
