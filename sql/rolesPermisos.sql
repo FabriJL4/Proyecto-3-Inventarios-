@@ -70,3 +70,15 @@ FROM (
 
 -- permitir que el administrador gestione roles
 ALTER ROLE db_admin CREATEROLE;
+
+-- asignar la administracion de las tablas a db_admin
+ALTER TABLE almacenes OWNER TO db_admin;
+ALTER TABLE categorias OWNER TO db_admin;
+ALTER TABLE detalle_venta OWNER TO db_admin;
+ALTER TABLE existencias OWNER TO db_admin;
+ALTER TABLE movimientos_inventario OWNER TO db_admin;
+ALTER TABLE productos OWNER TO db_admin;
+ALTER TABLE proveedores OWNER TO db_admin;
+ALTER TABLE subcategorias OWNER TO db_admin;
+ALTER TABLE transferencias OWNER TO db_admin;
+ALTER TABLE ventas OWNER TO db_admin;
