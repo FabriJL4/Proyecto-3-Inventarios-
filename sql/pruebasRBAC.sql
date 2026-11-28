@@ -19,6 +19,23 @@ SELECT current_user AS rol_actual;
 ROLLBACK;
 
 
+-- comprobar que el administrador puede ejecutar el reporte gerencial
+BEGIN;
+
+SET LOCAL ROLE db_admin;
+
+DO $$
+BEGIN
+    RAISE NOTICE 'Prueba 1: ejecucion del reporte gerencial';
+END $$;
+
+SELECT
+    current_user AS rol_actual,
+    r.*
+FROM sp_reporte_valoracion_reabastecimiento(1, 10.0) AS r;
+
+ROLLBACK;
+
 
 -- comprobar que el gestor no pueda crear roles
 BEGIN;
