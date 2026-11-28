@@ -1,5 +1,5 @@
 -- =====================================================================
--- DATOS HISTÓRICOS PARA LOS REPORTES (primer trimestre de 2026)
+-- DATOS PARA LOS REPORTES (primer trimestre de 2026)
 -- Movimientos de ENTRADA y SALIDA entre enero y marzo de 2026, para que
 -- el reporte de rotación tenga datos que analizar.
 --   SALIDAS: guardan el precio de venta. ENTRADAS: guardan el costo.
