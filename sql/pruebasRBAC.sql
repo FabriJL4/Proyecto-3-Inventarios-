@@ -78,3 +78,41 @@ BEGIN
 END $$;
 
 RESET ROLE;
+
+
+-- comprobar que el auditor no pueda ejecutar ventas ni transferencias
+BEGIN;
+
+SET LOCAL ROLE auditor;
+
+DO $$
+BEGIN
+    RAISE NOTICE 'Prueba 15';
+
+    -- comprobar el bloqueo de ventas
+    BEGIN
+        PERFORM sp_procesar_venta(
+            1,
+            '[{"sku":"ELE-101","cantidad":1}]'::jsonb
+        );
+
+        RAISE NOTICE 'Prueba fallida: el auditor pudo procesar una venta';
+
+    EXCEPTION
+        WHEN insufficient_privilege THEN
+            RAISE NOTICE 'Venta bloqueada correctamente: %', SQLERRM;
+    END;
+
+    -- comprobar el bloqueo de transferencias
+    BEGIN
+        PERFORM sp_transferir_inventario(1, 1, 2, 1);
+
+        RAISE NOTICE 'Prueba fallida: el auditor pudo realizar una transferencia';
+
+    EXCEPTION
+        WHEN insufficient_privilege THEN
+            RAISE NOTICE 'Transferencia bloqueada correctamente: %', SQLERRM;
+    END;
+END $$;
+
+ROLLBACK;
