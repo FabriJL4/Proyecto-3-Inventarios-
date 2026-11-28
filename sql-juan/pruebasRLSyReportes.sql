@@ -1,9 +1,6 @@
 -- =====================================================================
 -- PRUEBAS FASE 3 (RLS) Y FASE 4 (REPORTES)
--- Pruebas del enunciado: 4, 7, 8, 10, 13, 14
--- Cada prueba corre en su propio bloque DO: cambia al rol correspondiente
--- (SET LOCAL ROLE) y al final se deshace sola (subtransaccion)
--- Hay que haber corrido antes politicasRLS, datosHistoricos y reportes para que sirva.
+-- Hay que haber corrido antes politicasRLS, datosReportes y reportes para que sirva.
 -- =====================================================================
 
 
