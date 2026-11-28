@@ -1,11 +1,9 @@
 -- =====================================================================
--- FASE 3: SEGURIDAD A NIVEL DE FILA (RLS) - PostgreSQL
--- Cada sesión declara sus almacenes en app.almacenes, p. ej.:
---   SELECT set_config('app.almacenes', '2', false);
+-- FASE 3: SEGURIDAD A NIVEL DE FILA (RLS)
 -- Las políticas filtran las filas según esa variable.
 --   inventory_manager: solo sus almacenes (sin declarar, no ve nada)
---   auditor:           solo lectura; todo, o solo su zona si la declara
---   db_admin:          sin restricción (propietario de las tablas)
+--   auditor: solo lectura; todo, o solo su zona si la declara
+--   db_admin: sin restricción (propietario de las tablas)
 -- =====================================================================
 -- 1. Funcion de contexto: devuelve los almacenes de la sesion como arreglo
 CREATE OR REPLACE FUNCTION fn_almacenes_asignados()
