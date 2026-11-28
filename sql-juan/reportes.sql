@@ -1,7 +1,5 @@
 -- =====================================================================
--- FASE 4: REPORTERÍA (PostgreSQL / PL/pgSQL)
--- Los reportes se implementan como FUNCTION ... RETURNS TABLE, para
--- invocarlos con SELECT * FROM
+-- FASE 4: REPORTERÍA
 -- Son SECURITY INVOKER: respetan los permisos y el RLS de quien las llama.
 -- =====================================================================
 
