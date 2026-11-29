@@ -647,7 +647,7 @@ BEGIN
             clasificacion_abc        TEXT
         ) ON COMMIT DROP;
 
-        -- Paso A: agregaciones por producto (el RLS filtra movimientos y existencias)
+        -- Agregaciones por producto (el RLS filtra movimientos y existencias)
         INSERT INTO tmp_rotacion (
             sku, producto, categoria, stock_actual, stock_promedio,
             total_salidas_unidades, valor_total_salidas_usd
@@ -700,7 +700,7 @@ BEGIN
                 ROUND(stock_actual / NULLIF(promedio_diario_salidas, 0))::INTEGER,
                 9999);
 
-        -- Paso C: clasificacion ABC (Pareto sobre el valor de salidas)
+        -- Clasificacion ABC (Pareto sobre el valor de salidas)
         UPDATE tmp_rotacion t
         SET clasificacion_abc = CASE
                 WHEN r.total = 0                          THEN 'Clase C (Baja Rotación)'
@@ -771,7 +771,7 @@ DECLARE
     v_saldo INTEGER;
     v_id_venta INTEGER;
 BEGIN
-    -- 1. Validar los datos del pedido.
+    -- Validar los datos del pedido.
     IF p_id_almacen IS NULL OR NOT EXISTS (
         SELECT 1 FROM almacenes WHERE id_almacen = p_id_almacen
     ) THEN
@@ -950,7 +950,7 @@ BEGIN
     )
     RETURNING id_transferencia INTO v_id_transferencia;
 
-    -- 4. Restar del origen. La condicion adicional evita stock negativo.
+    -- Restar del origen. La condicion adicional evita stock negativo.
     UPDATE existencias
     SET stock_actual = stock_actual - p_cantidad
     WHERE id_producto = p_id_producto
