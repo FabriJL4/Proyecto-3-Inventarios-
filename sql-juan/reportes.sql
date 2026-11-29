@@ -1,20 +1,12 @@
 -- =====================================================================
--- FASE 4: REPORTERÍA
--- Son SECURITY INVOKER: respetan los permisos y el RLS de quien las llama.
+-- FASE 4 - REPORTERIA (PostgreSQL / PL/pgSQL)
+-- Se corre DESPUES de politicasRLS.sql y datosReportes.sql.
+-- Todas son SECURITY INVOKER: corren con los permisos y el RLS de quien las llama.
 -- =====================================================================
 
+-- ---------------------------------------------------------------------
 -- 0. Preparacion
-
--- Bitacora de reportes generados (trazabilidad gerencial)
-CREATE TABLE IF NOT EXISTS bitacora_reportes (
-    id_bitacora      INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nombre_reporte   TEXT NOT NULL,
-    parametros       TEXT,
-    usuario          TEXT NOT NULL DEFAULT CURRENT_USER,
-    fecha_ejecucion  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    filas_devueltas  INTEGER NOT NULL CHECK (filas_devueltas >= 0)
-);
-ALTER TABLE bitacora_reportes OWNER TO db_admin;
+-- ---------------------------------------------------------------------
 
 -- Indice para que el filtro por rango de fechas no recorra toda la tabla
 CREATE INDEX IF NOT EXISTS ix_mov_fecha_producto
@@ -24,8 +16,6 @@ CREATE INDEX IF NOT EXISTS ix_mov_fecha_producto
 -- (el auditor solo tenia productos, almacenes y movimientos)
 GRANT SELECT ON categorias, subcategorias, existencias TO auditor;
 
--- Quien ejecuta un reporte deja huella en la bitacora (unico INSERT del auditor)
-GRANT SELECT, INSERT ON bitacora_reportes TO auditor, inventory_manager;
 
 
 -- =====================================================================
@@ -183,7 +173,7 @@ LANGUAGE plpgsql
 SECURITY INVOKER
 AS $$
 #variable_conflict use_column
-DECLARE v_dias INTEGER; v_filas INTEGER;
+DECLARE v_dias INTEGER;
 BEGIN
     IF p_fecha_inicio > p_fecha_fin THEN
         RAISE EXCEPTION 'La fecha de inicio (%) no puede ser posterior a la fecha fin (%). Operación cancelada.',
@@ -285,15 +275,6 @@ BEGIN
             FROM tmp_rotacion
         ) r
         WHERE r.sku = t.sku;
-
-        GET DIAGNOSTICS v_filas = ROW_COUNT;
-
-        -- Paso D: dejar huella en la bitacora de reportes
-        INSERT INTO bitacora_reportes (nombre_reporte, parametros, filas_devueltas)
-        VALUES ('sp_reporte_rotacion_inventario',
-                format('%s a %s, categoria %s', p_fecha_inicio, p_fecha_fin,
-                       COALESCE(p_id_categoria::TEXT, 'todas')),
-                v_filas);
 
         RETURN QUERY
         SELECT t.sku, t.producto, t.categoria, t.stock_promedio,
